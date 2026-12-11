@@ -1,6 +1,10 @@
 import React, { useEffect } from "react";
-import { ArrowLeft, Printer, Mail, Phone, MapPin, Globe, Linkedin, Download } from "lucide-react";
+import { ArrowLeft, Printer, Download } from "lucide-react";
 import NiralLogo from "../components/NiralLogo";
+
+// Print and download hand over the original PDF rather than this web page
+const RESUME_PDF = "/Niral_Shah_Resume.pdf";
+const RESUME_FILENAME = "Niral_Shah_Resume.pdf";
 
 interface ResumePageProps {
   onNavigateHome: () => void;
@@ -11,15 +15,11 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
-    <div className="min-h-screen bg-paper text-ink font-sans selection:bg-ink/20">
-      
+    <div className="min-h-screen bg-paper text-ink font-body selection:bg-ink/20">
+
       {/* Top Sticky Nav Header */}
-      <nav className="sticky top-0 z-40 bg-paper-deep/95 backdrop-blur-md border-b hairline py-4 px-6 md:px-12 print:hidden">
+      <nav className="sticky top-0 z-40 bg-paper-deep/95 backdrop-blur-md border-b hairline py-4 px-6 md:px-12">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button
@@ -29,258 +29,160 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
               <NiralLogo size={22} className="rounded" />
               <span>Niral Shah</span>
             </button>
-            <span className="text-ink/30 font-mono hidden sm:inline">|</span>
+            <span className="text-ink/30 hidden sm:inline">|</span>
             <span className="font-display font-semibold text-sm text-ink-deep hidden sm:inline">
               Niral Shah • Resume
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={handlePrint}
-              className="btn-primary text-xs px-4 py-2 flex items-center gap-2 cursor-pointer shadow-sm hover:shadow"
+            <a
+              href={RESUME_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary text-xs px-4 py-2 flex items-center gap-2 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
+              <span>Print</span>
+            </a>
+            <a
+              href={RESUME_PDF}
+              download={RESUME_FILENAME}
+              className="btn-primary text-xs px-4 py-2 flex items-center gap-2 cursor-pointer shadow-sm hover:shadow"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download PDF</span>
+            </a>
           </div>
         </div>
       </nav>
 
       {/* Main Resume Page Container */}
-      <main className="max-w-4xl mx-auto px-6 py-10 md:py-16 space-y-10 print:p-0 print:m-0 print:max-w-none">
-        
+      <main className="max-w-4xl mx-auto px-6 py-10 md:py-16 space-y-8 text-sm md:text-base leading-relaxed text-gray">
+
         {/* Header Section */}
-        <header className="border-b-2 border-ink pb-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
-            <div>
-              <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-2 block">
-                SENIOR PRODUCT DESIGNER
-              </span>
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-ink-deep">
-                Niral Shah
-              </h1>
-            </div>
-
-            <div className="shrink-0 print:hidden">
-              <a 
-                href="#/" 
-                onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
-                className="inline-block hover:opacity-80 transition-opacity"
-              >
-                <NiralLogo className="h-10 text-ink-deep" />
-              </a>
-            </div>
+        <header className="border-b-[6px] border-ink pb-6">
+          <div className="flex items-start justify-between gap-6">
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-ink-deep">
+              Niral Shah
+            </h1>
+            <a
+              href="#/"
+              onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
+              className="shrink-0 inline-block hover:opacity-80 transition-opacity"
+            >
+              <NiralLogo className="h-10 text-ink-deep" />
+            </a>
           </div>
-
-          <p className="font-sans text-base md:text-lg font-semibold text-ink-deep/90 mb-6">
-            Mobile Interaction Design • AI, Multimodal &amp; Hardware Platforms
+          <p className="mt-3 text-ink">
+            Product Design Leader • AI &amp; Voice Experiences • Multi-Device Design
           </p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs md:text-sm text-gray font-mono pt-4 border-t border-ink/15">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-ink/70 shrink-0" /> Pleasanton, CA
-            </span>
-            <a href="tel:4085053940" className="flex items-center gap-1.5 hover:text-ink-deep transition-colors">
-              <Phone className="w-3.5 h-3.5 text-ink/70 shrink-0" /> 408.505.3940
-            </a>
-            <a href="mailto:niral.s5@gmail.com" className="flex items-center gap-1.5 hover:text-ink-deep transition-colors">
-              <Mail className="w-3.5 h-3.5 text-ink/70 shrink-0" /> niral.s5@gmail.com
-            </a>
-            <a href="https://niraldesigns.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-ink-deep transition-colors">
-              <Globe className="w-3.5 h-3.5 text-ink/70 shrink-0" /> niraldesigns.com
-            </a>
-            <a href="https://www.linkedin.com/in/niralshah" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-ink-deep transition-colors">
-              <Linkedin className="w-3.5 h-3.5 text-ink/70 shrink-0" /> LinkedIn
-            </a>
-          </div>
+          <p>
+            Pleasanton, CA • <a href="tel:4085053940" className="hover:text-ink-deep">408.505.3940</a> • <a href="mailto:niral.s5@gmail.com" className="underline hover:text-ink-deep">niral.s5@gmail.com</a> • <a href="https://niraldesigns.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">niraldesigns.com</a> • <a href="https://www.linkedin.com/in/niralshah" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">LinkedIn</a>
+          </p>
         </header>
 
-        {/* Executive Summary */}
+        {/* Summary */}
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-ink-deep border-b border-ink/20 pb-1.5 mb-3">
-            SUMMARY
-          </h2>
-          <p className="text-sm md:text-base leading-relaxed text-gray font-sans">
-            Senior Product Designer with 12+ years crafting intuitive, delightful, human-centered experiences across Android, iOS, web, TV OS, and multimodal AI platforms. Background in voice-adjacent interaction design, hardware-constrained HMI, and Material-based scalable design systems; now applying that foundation to conversational AI and ambient computing. Currently building PranaVeda, an AI-powered wellness companion that combines personalization, conversational guidance, and multimodal interaction design. Dependable, collaborating with product, engineering, and business teams to turn early-stage ideas into polished products that improve people's lives.
+          <h2 className="resume-heading">Summary</h2>
+          <p>
+            Lead product designer with 11+ years at Xperi/TiVo designing experiences across mobile, TV OS, web, and automotive for products used by 4M+ people daily. Lead and solo designer for the TiVo iOS and Android apps, serving 400K DAU. Shipped personalized onboarding that 90% of new users completed, and a TiVo mobile redesign that lifted app downloads 36%, watch time 19%, and Guide visits 21%. Designed device setup, remote pairing, and mobile voice search within hardware limits, and made the business case that moved the design team to Figma. Now building a voice-first AI wellness companion and personal AI agents with Claude, prototyping, and shipping UI fixes directly to the codebase.
           </p>
         </section>
 
         {/* Core Skills */}
-        <section>
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-ink-deep border-b border-ink/20 pb-1.5 mb-3">
-            CORE SKILLS
-          </h2>
-          <div className="space-y-2.5 text-sm md:text-base text-gray">
-            <p>
-              <strong className="font-semibold text-ink-deep">Design:</strong> Android · iOS · Interaction Design · Visual Design · Prototyping · Accessibility · Design Systems · Figma
-            </p>
-            <p>
-              <strong className="font-semibold text-ink-deep">AI Fluency:</strong> Conversational UX · Behavior Change Design · Context Engineering · AI Personalization
-            </p>
-            <p>
-              <strong className="font-semibold text-ink-deep">Leadership &amp; Research:</strong> 0→1 Product Strategy · Product Storytelling · Stakeholder Alignment · UXR
-            </p>
-          </div>
-        </section>
-
-        {/* Education & Credentials */}
-        <section>
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-ink-deep border-b border-ink/20 pb-1.5 mb-3">
-            EDUCATION &amp; PROFESSIONAL DEVELOPMENT
-          </h2>
-          <p className="text-sm md:text-base leading-relaxed text-gray">
-            <strong className="font-semibold text-ink-deep">Stanford LEAD</strong> – Graduate School of Business (In Progress) · <strong className="font-semibold text-ink-deep">Design Leadership at Scale</strong> – Maven · <strong className="font-semibold text-ink-deep">Master UX Design for AI Apps</strong> – Maven · <strong className="font-semibold text-ink-deep">Design Thinking with AI Foundations</strong> – IDEO U · <strong className="font-semibold text-ink-deep">Foundations of Humane Technology</strong> – Center for Humane Technology · <strong className="font-semibold text-ink-deep">User-Centered Analyst</strong> – Human Factors International (HFI) · <strong className="font-semibold text-ink-deep">Applied Arts</strong> – Sophia College, Mumbai
-          </p>
+        <section className="border-t border-ink/20 pt-6">
+          <h2 className="resume-heading">Core Skills</h2>
+          <p><strong className="font-semibold">Strategy &amp; influence:</strong> 0→1 strategy · usability testing &amp; research · executive presentations · cross-functional alignment · process &amp; tooling change · mentoring &amp; design culture</p>
+          <p><strong className="font-semibold">Human-AI experience:</strong> voice &amp; conversational AI · multimodal interaction · wearables &amp; proactive nudges · personalization · context design · explainable AI · llm flows · agent design · vibecoding</p>
+          <p><strong className="font-semibold">Craft &amp; systems:</strong> end-to-end design · interaction · visual design · micro-interactions · typography · illustration · prototyping · hardware-constrained interaction · design systems · accessibility · iOS · Android · web · TV · HMI</p>
         </section>
 
         {/* Experience */}
-        <section className="space-y-8">
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-ink-deep border-b border-ink/20 pb-1.5 mb-4">
-            EXPERIENCE
-          </h2>
+        <section className="border-t border-ink/20 pt-6 space-y-6">
+          <h2 className="resume-heading !mb-0">Experience</h2>
 
-          {/* Job 1 */}
-          <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <h3 className="font-display font-bold text-lg text-ink-deep">
-                PranaVeda, AI Wellness Companion <span className="font-normal text-gray">• Founder · Product Design Lead</span>
-              </h3>
-              <span className="font-mono text-xs text-gray font-medium shrink-0">
-                March 2025 – Present · Pleasanton, CA
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm italic text-gray/90">
-              Designing a voice-forward, AI-powered wellness companion that personalizes yoga, breathwork, and Ayurvedic practices based on individual body type, time of day, and energy level, built to demonstrate ambient, multimodal AI design for health and wellness contexts.
-            </p>
-            <ul className="list-disc list-outside ml-4 space-y-2 text-xs sm:text-sm text-gray pt-1">
-              <li>
-                <strong className="text-ink-deep font-semibold">Architected a voice-first interaction model</strong> using Web Speech API for live transcription and Eleven Labs for natural-sounding AI voice responses, translating voice design principles into a functioning prototype without backend infrastructure.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Designed an individual predisposition-aware AI response system</strong> that personalizes practice recommendations by body type (Vata, Pitta, Kapha), session context, and user energy, demonstrating AI personalization at the interaction layer, not just the recommendation layer.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Built multimodal interaction flows</strong> that combine conversational guidance, visual instruction, a real-time yoga timer, a breathwork player, and a habit-reinforcing dashboard, each surface designed to coexist with ambient voice input.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Conducted generative interviews and usability testing</strong> with individuals managing chronic health conditions to identify unmet needs and validate onboarding and personalized coaching experiences.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Applied behavior change principles</strong> (motivation, ability, trigger model) to daily ritual design, improving adherence through personalized onboarding, saved ritual flows, and progressive guidance that adapts to the user's current state.
-              </li>
+          <div>
+            <h3><span className="text-ink">PranaVeda</span> <span className="text-ink-deep">– Founder, Builder, Product Designer – March 2025 – Present · Pleasanton, CA</span></h3>
+            <p className="italic">Designing a voice-forward, AI-powered wellness companion, from concept to working prototype, that personalizes yoga, breathwork, and Ayurvedic practices for each person and moment.</p>
+            <ul className="resume-list">
+              <li><strong>Created a working voice-first prototype</strong> with proactive nudges on phone and watch, using AI-native tools (Lovable for early prototyping, Cursor, Claude Code, Google AI Studio, Figma MCP, Vercel) alongside the Web Speech API and ElevenLabs to test ideas before committing engineering cost; UI fixes in the codebase.</li>
+              <li><strong>Designed the LLM prompt and context layer</strong> that blends yoga and Ayurveda content with time of day, dosha, chronic conditions, and energy level into one recommendation with an explanation of why it fits them.</li>
+              <li><strong>Built multimodal interaction flows with conversational guidance,</strong> visual instruction, a yoga and breathwork player, and a habit dashboard, grounded in behavior-change principles to support a daily routine.</li>
+              <li><strong>Conducted generative interviews and usability testing</strong> with women managing chronic health conditions; found they needed permission to make time for self-care and accountability to build the habit, which shaped onboarding and coaching.</li>
             </ul>
           </div>
 
-          {/* Job 2 */}
-          <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <h3 className="font-display font-bold text-lg text-ink-deep">
-                Xperi (formerly TiVo) <span className="font-normal text-gray">• Senior Product Designer</span>
-              </h3>
-              <span className="font-mono text-xs text-gray font-medium shrink-0">
-                Jul 2019 – Jul 2024 · San Jose, CA
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm italic text-gray/90">
-              Led interaction design across mobile, connected devices, TV OS, automotive displays, and web with a focus on AI-powered personalization, multimodal experiences, and scalable design systems.
-            </p>
-            <ul className="list-disc list-outside ml-4 space-y-2 text-xs sm:text-sm text-gray pt-1">
-              <li>
-                <strong className="text-ink-deep font-semibold">Designed dual-input interaction paradigms</strong> (remote + voice) that preserved speed, clarity, and focus hierarchy across hardware-limited environments and display multimodal surfaces.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Led 0→1 AI-driven personalization and content discovery experiences</strong> for 400K active users, translating behavioral signals into intuitive, adaptive interfaces, contributing to a 20% lift in engagement across mobile and TV platforms.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Built a modular, Material Design–based design system</strong> from the ground up, adaptable across brands, platforms, aspect ratios, and device types. Contributed components and interaction standards to Figma libraries shared across product teams, reducing design and development cycles by 30%.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Designed HMI frameworks for BMW in-vehicle displays</strong>, accounting for viewing distance, glanceability, driver safety, and aspect ratio constraints. The hardware-constrained design discipline directly maps to Echo and Alexa display form factors.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Presented platform-level UX strategy and product vision</strong> to executive leadership, influencing roadmap prioritization across multiple product lines.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Conducted and incorporated user research</strong> throughout the design process, including usability studies and behavioral data analysis, to validate decisions, reduce ambiguity, and iterate toward improvements.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Mentored designers through structured critiques</strong>, design reviews, and cross-functional collaboration while guiding 15+ engineers through implementation of scalable interaction systems.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Led hackathon-winning concepts in 2023 and 2024</strong> that directly influenced product strategy and roadmap, demonstrating the ability to ideate, prototype, and build conviction around net-new product directions.
-              </li>
+          <div>
+            <h3><span className="text-ink">Personal AI Agent Systems</span> <span className="text-ink-deep">– Designer &amp; Builder – Jun 2026 – Present · Pleasanton, CA</span></h3>
+            <p className="italic">Scheduled AI agents, built with Claude, that turn my daily journal into weekly insights, a six-month Wheel of Life report, and drafts for LinkedIn, Substack, and YouTube; refined through constant review of outputs.</p>
+          </div>
+
+          <div>
+            <h3><span className="text-ink">Xperi (formerly TiVo)</span> <span className="text-ink-deep">– Senior Product Designer – Jul 2019 – Jul 2024 · San Jose, CA</span></h3>
+            <p className="italic">Led interaction design across the TiVo product line for millions of customers on mobile, TV OS, automotive displays, and web, focused on AI personalization, content discovery, and design systems.</p>
+            <ul className="resume-list">
+              <li><strong>Shipped 0→1 AI-driven personalization and onboarding</strong> on TV and mobile with product, engineering, research, and metadata teams; when research showed people often didn't know the shows offered, proposed flipping cards to show a description, and 90% of new users completed onboarding, many twice; people said they stopped guessing what to watch.</li>
+              <li><strong>Designed mobile voice search and conversational interaction</strong>, so a spoken query led straight to content.</li>
+              <li><strong>Elevated the TiVo Live TV experience</strong>, unifying content from multiple providers and resolving many states into one trustworthy view; lifted Guide visits 21%, app downloads 36%, and watch time 19%.</li>
+              <li><strong>Established consistent ad experiences</strong> across TiVo Stream 4K and TiVo OS on the One-AD platform, balancing monetization goals with viewing experience quality.</li>
+              <li><strong>Crafted TiVo device setup, startup, and remote pairing experiences</strong> for TV, sign-in, PIN, parental controls, and subscription flows, plus Cast for streaming video, working within D-pad and phone as a second screen.</li>
+              <li><strong>Built design systems</strong> for TiVo's native mobile apps and TiVo Online, and drove the case for a multi-brand system across TV, mobile, automotive, and web; Figma libraries cut design and dev cycles by 30%.</li>
+              <li><strong>Rallied the design team's move to Figma</strong>, building the business case and ROI model (134% ROI, $725K in net gains) for the SVP of Product &amp; Engineering; licenses approved for the full team.</li>
+              <li><strong>Envisioned hackathon-winning concepts that shaped product roadmap</strong>, from live gamification and social experiences (2022) to a TiVo OS sports experience linking TV and mobile (2023) so fans could engage with brands and local events without leaving the game; used AI for ideation and pitch storytelling.</li>
             </ul>
           </div>
 
-          {/* Job 3 */}
-          <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <h3 className="font-display font-bold text-lg text-ink-deep">
-                TiVo <span className="font-normal text-gray">• Product Designer</span>
-              </h3>
-              <span className="font-mono text-xs text-gray font-medium shrink-0">
-                Jan 2013 – Jul 2019 · San Jose, CA
-              </span>
-            </div>
-            <ul className="list-disc list-outside ml-4 space-y-2 text-xs sm:text-sm text-gray pt-1">
-              <li>
-                <strong className="text-ink-deep font-semibold">Owned the Android user experience for TiVo's mobile applications</strong>, leading design for new features, platform evolution, and Material Design adoption while partnering closely with Product and Engineering.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Re-architected information hierarchy and metadata systems</strong>, reducing content truncation issues by 98% and improving scanability across content-dense, multi-platform interfaces.
-              </li>
-              <li>
-                <strong className="text-ink-deep font-semibold">Collaborated with PMs and engineers</strong> to balance user needs, business goals, and platform constraints, building a foundation of cross-functional partnership that has defined my career approach.
-              </li>
+          <div>
+            <h3><span className="text-ink">TiVo</span> <span className="text-ink-deep">– Product Designer – Jan 2013 – Jul 2019 · San Jose, CA</span></h3>
+            <p className="italic">Automated white-label customization for partner platforms, where one swap populated each partner's assets at the right size, naming, and format, cutting days of work to hours and reducing defect escapes.</p>
+            <ul className="resume-list">
+              <li><strong>Owned the Android user experience for TiVo's mobile applications,</strong> the least-invested platform; learned Material Design and helped build TiVo's first native Android app, the start of later design systems work.</li>
+              <li><strong>Re-architected information hierarchy and metadata systems,</strong> reducing content truncation issues by 98% and making content-dense, multi-platform interfaces easier to scan.</li>
             </ul>
           </div>
 
-          {/* Additional Career History */}
-          <div className="space-y-3 pt-4 border-t border-ink/15">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm">
-              <span className="font-semibold text-ink-deep">Niral Designs <span className="font-normal text-gray">• Independent Design Consultant</span></span>
-              <span className="font-mono text-xs text-gray">Jun 2004 – Dec 2012 · California, US</span>
-            </div>
-            <p className="text-xs sm:text-sm text-gray pl-3 border-l-2 border-ink/20">
-              UX strategy, interaction design, and branding across finance, education, e-commerce, and wellness.
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm pt-2">
-              <span className="font-semibold text-ink-deep">Puretech Internet Pvt. Ltd. <span className="font-normal text-gray">• Senior Designer</span></span>
-              <span className="font-mono text-xs text-gray">Apr 2000 – May 2002 · Mumbai, India</span>
-            </div>
-            <p className="text-xs sm:text-sm text-gray pl-3 border-l-2 border-ink/20">
-              Award-winning visual designs for global clients including Yahoo!, McDonald's, and Kotak Securities.
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs sm:text-sm pt-2">
-              <span className="font-semibold text-ink-deep">Tata Interactive Systems <span className="font-normal text-gray">• Graphic Designer</span></span>
-              <span className="font-mono text-xs text-gray">Jan 1999 – Mar 2000 · Mumbai, India</span>
-            </div>
-            <p className="text-xs sm:text-sm text-gray pl-3 border-l-2 border-ink/20">
-              Interactive learning programs for global clients, including UCSC, Cadence, and British Gas.
-            </p>
+          <div>
+            <h3><span className="text-ink">Niral Designs</span> <span className="text-ink-deep">– Independent Design Consultant – Jun 2004 – Dec 2012 · California, US</span></h3>
+            <ul className="resume-list">
+              <li>Visual design, interaction design, and branding across finance, education, e-commerce, and wellness.</li>
+            </ul>
           </div>
+
+          <div>
+            <h3><span className="text-ink">Puretech Internet Pvt. Ltd.</span> <span className="text-ink-deep">– Senior UI Designer – Apr 2000 – May 2002 · Mumbai, India</span></h3>
+            <ul className="resume-list">
+              <li><strong>Award-winning</strong> visual designs for global clients including Yahoo!, McDonald's, and Kotak Securities.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3><span className="text-ink">Tata Interactive Systems</span> <span className="text-ink-deep">– Graphic Designer – Jan 1999 – Mar 2000 · Mumbai, India</span></h3>
+            <ul className="resume-list">
+              <li>Interactive learning programs for global clients, including UCSC, Cadence, and British Gas.</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Education & Professional Development */}
+        <section className="border-t border-ink/20 pt-6">
+          <h2 className="resume-heading">Education &amp; Professional Development</h2>
+          <p>
+            <strong className="font-semibold">Stanford LEAD</strong> – Graduate School of Business · Master UX Design for AI Apps · Design Thinking with AI Foundations – <strong className="font-semibold">IDEO</strong> · User-Centered Analyst – <strong className="font-semibold">Human Factors International</strong> · Applied Arts – Sophia, Mumbai
+          </p>
         </section>
 
         {/* Leadership & Community */}
-        <section>
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-ink-deep border-b border-ink/20 pb-1.5 mb-3">
-            LEADERSHIP &amp; COMMUNITY
-          </h2>
-          <div className="space-y-2 text-xs sm:text-sm text-gray">
-            <p>
-              <strong className="font-semibold text-ink-deep">West Coast Chair, Women in Tech ERG:</strong> Led regional expansion strategy, scaled global DEI programs, and grew community to 300+ engaged members across multiple geographies.
-            </p>
-            <p>
-              <strong className="font-semibold text-ink-deep">Design Leadership &amp; Mentorship:</strong> Championed design craft and mentorship through weekly critiques, quarterly UX Summit presentations, and creative problem-solving workshops that elevated team capabilities.
-            </p>
-          </div>
+        <section className="border-t border-ink/20 pt-6">
+          <h2 className="resume-heading">Leadership &amp; Community</h2>
+          <p><strong className="font-semibold">West Coast Chair, Women in Tech, Xperi</strong> – Led expansion, strategy, and programming, and grew the ERG from 30 to 300+ members.</p>
+          <p><strong className="font-semibold">Mentor, UCSC HCI MS Mentor Coalition Program</strong> – Selected to mentor graduate students.</p>
+          <p><strong className="font-semibold">Figma Config</strong> – Invited to the exclusive Leadership Collective in recognition of my work in Figma. ('23, '24)</p>
+          <p><strong className="font-semibold">Design Mentorship</strong> – Mentored 4 designers through weekly critiques; two moved from execution to owning features, one presented at Xperi's quarterly UX Summit, and one was promoted from visual to UX designer.</p>
         </section>
 
         {/* Bottom Page Navigation */}
-        <div className="pt-10 border-t border-ink/15 flex items-center justify-between print:hidden">
+        <div className="pt-10 border-t border-ink/15 flex items-center justify-between">
           <button
             onClick={onNavigateHome}
             className="btn-secondary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer"
@@ -289,20 +191,21 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
             <span>Return to Portfolio</span>
           </button>
 
-          <button
-            onClick={handlePrint}
+          <a
+            href={RESUME_PDF}
+            download={RESUME_FILENAME}
             className="btn-primary text-xs px-5 py-2.5 flex items-center gap-2 cursor-pointer"
           >
-            <Printer className="w-4 h-4" />
-            <span>Print or Save PDF</span>
-          </button>
+            <Download className="w-4 h-4" />
+            <span>Download PDF</span>
+          </a>
         </div>
 
       </main>
 
       {/* Footer */}
-      <footer className="bg-paper-deep border-t hairline py-8 px-6 text-center text-xs text-gray font-mono print:hidden">
-        <p>© 2026 Niral Shah • Senior Product Designer</p>
+      <footer className="bg-paper-deep border-t hairline py-8 px-6 text-center text-xs text-gray">
+        <p>© 2026 Niral Shah • Product Design Leader</p>
       </footer>
 
     </div>
