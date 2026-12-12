@@ -78,7 +78,7 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
             Product Design Leader • AI &amp; Voice Experiences • Multi-Device Design
           </p>
           <p>
-            Pleasanton, CA • <a href="tel:4085053940" className="hover:text-ink-deep">408.505.3940</a> • <a href="mailto:niral.s5@gmail.com" className="underline hover:text-ink-deep">niral.s5@gmail.com</a> • <a href="https://niraldesigns.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">niraldesigns.com</a> • <a href="https://www.linkedin.com/in/niralshah" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">LinkedIn</a>
+            Pleasanton, CA • <a href="tel:4085053940" className="hover:text-ink-deep">408.505.3940</a> • <a href="mailto:niral.s5@gmail.com" className="underline hover:text-ink-deep">niral.s5@gmail.com</a> • <a href="https://niraldesigns.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">niraldesigns.com</a> • <a href="https://www.linkedin.com/in/niral-shah-designer/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-deep">LinkedIn</a>
           </p>
         </header>
 

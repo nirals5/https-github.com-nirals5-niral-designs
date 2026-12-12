@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { 
   ArrowUpRight, 
   Mail, 
@@ -26,7 +26,15 @@ import FadeInSection from "./components/FadeInSection";
 import NiralLogo from "./components/NiralLogo";
 import { caseStudiesData } from "./data/caseStudies";
 import ResumePage from "./pages/ResumePage";
+import ConsultingPage from "./pages/ConsultingPage";
 import CaseStudyPage from "./pages/CaseStudyPage";
+
+// Role and focus tags shown on each Selected Work card, in case study order
+const workTags = [
+  ["Lead Product Designer", "iOS, Android", "Team Alignment"],
+  ["Founder & Head Product Designer", "Product Strategy", "Conversational UX"],
+  ["Design System Lead & Senior Staff Designer", "Multi-brand Ecosystem"],
+];
 
 const testimonials = [
   {
@@ -112,6 +120,10 @@ export default function App() {
     return <ResumePage onNavigateHome={() => { window.location.hash = "#/"; }} />;
   }
 
+  if (currentHash === "#/consulting") {
+    return <ConsultingPage onNavigateHome={() => { window.location.hash = "#/"; }} />;
+  }
+
   if (currentHash.startsWith("#/case-study/")) {
     const csId = currentHash.replace("#/case-study/", "");
     return (
@@ -124,6 +136,7 @@ export default function App() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-paper font-body text-gray antialiased selection:bg-ink/20">
       
       {/* --- NAV BAR --- */}
@@ -154,10 +167,10 @@ export default function App() {
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
-              onClick={() => smoothScrollTo("craft")}
+              onClick={() => smoothScrollTo("approach")}
               className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
             >
-              <span>Craft</span>
+              <span>Approach</span>
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
@@ -168,10 +181,10 @@ export default function App() {
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
-              onClick={() => smoothScrollTo("contact")}
+              onClick={() => { window.location.hash = "#/consulting"; }}
               className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
             >
-              <span>Contact</span>
+              <span>Consulting</span>
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
@@ -208,10 +221,10 @@ export default function App() {
               Work
             </button>
             <button 
-              onClick={() => smoothScrollTo("craft")}
+              onClick={() => smoothScrollTo("approach")}
               className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
             >
-              Craft
+              Approach
             </button>
             <button 
               onClick={() => smoothScrollTo("about")}
@@ -220,10 +233,13 @@ export default function App() {
               About
             </button>
             <button 
-              onClick={() => smoothScrollTo("contact")}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                window.location.hash = "#/consulting";
+              }}
               className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
             >
-              Contact
+              Consulting
             </button>
             <button 
               onClick={() => {
@@ -247,7 +263,7 @@ export default function App() {
           <div className="lg:col-span-7 flex flex-col items-start justify-center py-10 lg:pr-16">
             {/* Design strategy kicker */}
             <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-4">
-              DESIGN STRATEGY & PRODUCT LEADERSHIP
+              PRODUCT DESIGN • STRATEGIC LEADERSHIP • SYSTEMS & AI
             </span>
 
             {/* Main elegant H1 */}
@@ -257,7 +273,7 @@ export default function App() {
 
             {/* Secondary bio description */}
             <p className="text-body-lg text-gray leading-relaxed mb-10 max-w-xl">
-              I design products people trust while creating the systems that make them feel effortless, from consumer platforms across TV, mobile, and web used by millions to AI experiences built from scratch.
+              14+ years partnering across product and engineering, from hands-on UX and multi-platform design systems spanning TV, mobile, and web to cross-functional leadership and AI-powered product experiences.
             </p>
 
             {/* Action buttons */}
@@ -266,13 +282,13 @@ export default function App() {
                 onClick={() => smoothScrollTo("work")}
                 className="btn-primary cursor-pointer"
               >
-                See the work
+                View selected work
               </button>
               <button 
-                onClick={() => { window.location.hash = "#/resume"; }}
+                onClick={() => { window.location.hash = "#/consulting"; }}
                 className="btn-secondary cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Resume</span>
+                <span>Explore design consulting</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -299,7 +315,6 @@ export default function App() {
               
               {/* Design Note placed under the flower to ensure absolutely no overlap */}
               <div className="mt-6 text-center select-none max-w-[320px]">
-                <p className="font-mono text-[9px] font-bold uppercase text-ink/70 tracking-[0.18em] mb-1">Design Note</p>
                 <p className="font-display italic text-ink-deep text-xs leading-relaxed">
                   Part of a mural I designed where every symbol has a story.
                 </p>
@@ -311,34 +326,10 @@ export default function App() {
 
         {/* Scroll down mouse indicator */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1.5 opacity-65 animate-bounce">
-          <span className="font-mono text-[10px] tracking-widest text-ink/70 uppercase">Explore</span>
+          <span className="font-mono text-[10px] tracking-widest text-ink/70 uppercase">View selected work</span>
           <ChevronDown className="w-4 h-4 text-ink" />
         </div>
       </header>
-
-
-      {/* --- PILLARS ("How I Work") SECTION --- */}
-      <section className="bg-paper-deep py-20 md:py-28 border-y hairline">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          
-          {/* Section Heading */}
-          <div className="max-w-3xl mb-14 md:mb-18">
-            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-              HOW I WORK
-            </span>
-            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-5">
-              The principles behind the craft.
-            </h2>
-            <p className="text-body text-gray leading-relaxed">
-              Every element below is from a piece of craft I designed — each one symbolizes a way of working I bring to product teams.
-            </p>
-          </div>
-
-          {/* Intersecting Stacked Deck Component */}
-          <PillarDeck />
-
-        </div>
-      </section>
 
 
       {/* --- SELECTED WORK SECTION --- */}
@@ -351,10 +342,10 @@ export default function App() {
               SELECTED WORK
             </span>
             <h2 className="font-display font-semibold text-h2 text-paper leading-tight mb-5">
-              Different problems. Same human-centered approach.
+              Strategic bets, platform scale, and zero-to-one execution.
             </h2>
             <p className="text-body text-paper/85 leading-relaxed">
-              From consumer platforms used by millions to AI products built from scratch, each project reflects the same belief: meaningful experiences emerge from thoughtful systems.
+              From consumer platforms used by millions to AI products built from scratch: different problems, same human-centered approach.
             </p>
           </div>
 
@@ -386,12 +377,13 @@ export default function App() {
                   Reimagining Live TV Around People, Not Channels
                 </h3>
 
-                {/* Role badge */}
-                <div className="flex items-center gap-2 mb-4 font-mono text-xs uppercase tracking-wider">
-                  <span className="text-lilac font-bold">Role:</span>
-                  <span className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold">
-                    {caseStudiesData[0].role}
-                  </span>
+                {/* Role and focus tags */}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {workTags[0].map((tag) => (
+                    <span key={tag} className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold uppercase tracking-wider">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
                 <p className="text-body text-paper/80 leading-relaxed mb-6">
@@ -401,7 +393,7 @@ export default function App() {
                 {/* Highlight metric box */}
                 <div className="bg-white/5 border-l-2 border-lilac p-4 rounded-r-lg max-w-xl mb-6">
                   <p className="text-body-sm font-medium text-paper font-sans">
-                    20% increase in viewership, 36% in device downloads, within two months of launch
+                    20% increase in viewership, 36% in device downloads, within 60 days of launch
                   </p>
                 </div>
                 
@@ -443,21 +435,22 @@ export default function App() {
                   An AI wellness companion, designed from scratch
                 </h3>
 
-                {/* Role badge */}
-                <div className="flex items-center gap-2 mb-4 font-mono text-xs uppercase tracking-wider">
-                  <span className="text-lilac font-bold">Role:</span>
-                  <span className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold">
-                    {caseStudiesData[1].role}
-                  </span>
+                {/* Role and focus tags */}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {workTags[1].map((tag) => (
+                    <span key={tag} className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold uppercase tracking-wider">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
                 <p className="text-body text-paper/80 leading-relaxed mb-6">
-                  Founder-designer-builder of PranaVeda, combining yoga and Ayurveda with real-time, adaptive AI-driven guidance. Envision a conversational interface and smart computer-vision tracking overlays that respect the user's natural home rhythm.
+                  Founder-designer-builder of PranaVeda, combining yoga and Ayurveda with real-time, personalized, adaptive, contextual, and conversational AI-driven guidance.
                 </p>
 
                 <div className="bg-white/5 border-l-2 border-lilac p-4 rounded-r-lg max-w-xl mb-6">
                   <p className="text-body-sm font-medium text-paper font-sans">
-                    Designed to target 40% improvement in routine adherence
+                    Designed to target 40% improvement in routine adherence across early cohort testing.
                   </p>
                 </div>
 
@@ -493,18 +486,19 @@ export default function App() {
               {/* Content side - taking 7 cols */}
               <div className="lg:col-span-7 flex flex-col items-start justify-center">
                 <span className="font-mono text-kicker uppercase text-paper-deep tracking-[0.18em] mb-2">
-                  03 • SYSTEMS
+                  03 • MULTI-PLATFORM SYSTEMS
                 </span>
                 <h3 className="font-display font-semibold text-display text-paper leading-tight mb-3">
-                  One language across TV, mobile, and web
+                  One unifying language across TV, mobile, and web
                 </h3>
 
-                {/* Role badge */}
-                <div className="flex items-center gap-2 mb-4 font-mono text-xs uppercase tracking-wider">
-                  <span className="text-lilac font-bold">Role:</span>
-                  <span className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold">
-                    {caseStudiesData[2].role}
-                  </span>
+                {/* Role and focus tags */}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  {workTags[2].map((tag) => (
+                    <span key={tag} className="text-paper bg-white/10 px-3 py-1 rounded-full font-sans text-xs font-semibold uppercase tracking-wider">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
                 <p className="text-body text-paper/80 leading-relaxed mb-6">
@@ -534,20 +528,41 @@ export default function App() {
       </section>
 
 
+      {/* --- PILLARS ("How I Work") SECTION --- */}
+      <section id="approach" className="bg-paper-deep py-20 md:py-28 border-y hairline">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          
+          {/* Section Heading */}
+          <div className="max-w-3xl mb-14 md:mb-18">
+            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
+              APPROACH
+            </span>
+            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-5">
+              The principles behind the craft.
+            </h2>
+            <p className="text-body text-gray leading-relaxed">
+              How I align teams, reduce delivery risk, and raise the quality bar.
+            </p>
+          </div>
+
+          {/* Intersecting Stacked Deck Component */}
+          <PillarDeck />
+
+        </div>
+      </section>
+
+
       {/* --- JOURNEY SECTION --- */}
       <section className="bg-paper-deep py-20 md:py-28 border-y hairline">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-              MY JOURNEY
+              CAREER PROGRESSION
             </span>
-            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-4">
-              Every project taught me to zoom out a little further.
+            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight">
+              From crafting interfaces to leading product strategy.
             </h2>
-            <p className="text-body-sm text-gray leading-relaxed max-w-xl mx-auto">
-              From crafting interfaces to designing experiences, systems, teams, and now intelligent products, each chapter expanded not just what I designed, but how I think.
-            </p>
           </div>
 
           {/* Stepper Node Container */}
@@ -589,12 +604,65 @@ export default function App() {
             {/* Story & Quote Column */}
             <div className="lg:col-span-7 flex flex-col gap-6">
               <p className="text-body text-gray leading-relaxed">
-                A floor-to-ceiling, Kalamkari-inspired Kalpavruksha mural, I designed for a curved wall interrupted by a staircase, composed so the fragmented surface reads as one continuous piece.
+                A floor-to-ceiling, Kalamkari-inspired Kalpavruksha mural, I designed for a curved wall interrupted by a staircase, composed so the fragmented surface reads as one continuous piece. It mirrors how I unify fragmented product surfaces with a coherent system.
               </p>
+            </div>
+          </div>
 
-              {/* Framed Quote highlighting systemic core */}
-              <div className="border-l-2 border-ink pl-6 py-1 italic font-display text-quote text-ink-deep leading-relaxed">
-                "It's the same problem I solve in product: one coherent system across surfaces that were never meant to match."
+        </div>
+      </section>
+
+
+      {/* --- ABOUT SECTION --- */}
+      <section id="about" className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* Portrait Column */}
+          <div 
+            className="lg:col-span-5 rounded-2xl overflow-hidden border border-ink/15 shadow-md p-3 bg-white/70 backdrop-blur-sm group/portrait cursor-pointer select-none"
+            onMouseEnter={() => setAboutPhotoActive(true)}
+            onMouseLeave={() => setAboutPhotoActive(false)}
+            onClick={() => setAboutPhotoActive((prev) => !prev)}
+          >
+            <div className="rounded-xl overflow-hidden aspect-[3/4] bg-paper-deep relative">
+              <img 
+                src={niralPortrait} 
+                alt="Niral Shah - Design Strategy & Product Leadership Leader" 
+                className={`w-full h-full object-cover transition-all duration-700 ${
+                  aboutPhotoActive 
+                    ? "grayscale-0 contrast-100 brightness-100" 
+                    : "grayscale contrast-[1.05] brightness-[0.98] group-hover/portrait:grayscale-0 group-hover/portrait:contrast-100 group-hover/portrait:brightness-100"
+                }`}
+                referrerPolicy="no-referrer"
+              />
+              {/* Lilac duotone monochrome overlay */}
+              <div className={`absolute inset-0 bg-lilac mix-blend-color transition-opacity duration-700 pointer-events-none ${
+                aboutPhotoActive ? "opacity-0" : "opacity-80 group-hover/portrait:opacity-0"
+              }`} />
+              {/* Ink tone warm multiplier */}
+              <div className="absolute inset-0 bg-ink-deep/10 mix-blend-multiply pointer-events-none" />
+            </div>
+          </div>
+
+          {/* Copy Column */}
+          <div className="lg:col-span-7 flex flex-col items-start">
+            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
+              ABOUT
+            </span>
+            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-6">
+              Human-centered. Systems-minded.
+            </h2>
+            
+            <div className="flex flex-col sm:flex-row gap-6 text-body text-gray leading-relaxed">
+              <div className="flex-1">
+                <p>
+                  I bring clarity to complex products. Over 14+ years, I've designed consumer experiences used by millions of people every day, from TiVo's mobile apps and TV experiences to the multi-brand design systems behind them, and led teams through the messy middle of growth.
+                </p>
+              </div>
+              <div className="flex-1">
+                <p>
+                  Today I'm building PranaVeda, an AI wellness companion, while deepening the business side of design through Stanford LEAD. I mentor HCI graduate students through UCSC's MS Mentor Coalition. Outside of product work, you'll find me in nature, in spiritual study, or making memories with family and friends.
+                </p>
               </div>
             </div>
           </div>
@@ -745,77 +813,6 @@ export default function App() {
       </section>
 
 
-      {/* --- ABOUT SECTION --- */}
-      <section id="about" className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Portrait Column */}
-          <div 
-            className="lg:col-span-5 rounded-2xl overflow-hidden border border-ink/15 shadow-md p-3 bg-white/70 backdrop-blur-sm group/portrait cursor-pointer select-none"
-            onMouseEnter={() => setAboutPhotoActive(true)}
-            onMouseLeave={() => setAboutPhotoActive(false)}
-            onClick={() => setAboutPhotoActive((prev) => !prev)}
-          >
-            <div className="rounded-xl overflow-hidden aspect-[3/4] bg-paper-deep relative">
-              <img 
-                src={niralPortrait} 
-                alt="Niral Shah - Design Strategy & Product Leadership Leader" 
-                className={`w-full h-full object-cover transition-all duration-700 ${
-                  aboutPhotoActive 
-                    ? "grayscale-0 contrast-100 brightness-100" 
-                    : "grayscale contrast-[1.05] brightness-[0.98] group-hover/portrait:grayscale-0 group-hover/portrait:contrast-100 group-hover/portrait:brightness-100"
-                }`}
-                referrerPolicy="no-referrer"
-              />
-              {/* Lilac duotone monochrome overlay */}
-              <div className={`absolute inset-0 bg-lilac mix-blend-color transition-opacity duration-700 pointer-events-none ${
-                aboutPhotoActive ? "opacity-0" : "opacity-80 group-hover/portrait:opacity-0"
-              }`} />
-              {/* Ink tone warm multiplier */}
-              <div className="absolute inset-0 bg-ink-deep/10 mix-blend-multiply pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Copy Column */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-              ABOUT
-            </span>
-            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-6">
-              Human-centered. Systems-minded.
-            </h2>
-            
-            <div className="flex flex-col sm:flex-row gap-6 mb-8 text-body text-gray leading-relaxed">
-              <div className="flex-1">
-                <p>
-                  I help teams create products people trust by bringing clarity to complex systems. Over the past 12 years, I've shipped consumer products at scale, built design systems across TV, mobile, and web, and led teams through the messy middle of growth.
-                </p>
-              </div>
-              <div className="flex-1">
-                <p>
-                  Today, I'm deepening my business side of design through Stanford LEAD while building PranaVeda, an AI wellness product of my own. You learn best by building!
-                </p>
-              </div>
-            </div>
-
-            {/* Dynamic chips matching brand theme */}
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-white border border-ink/10 text-ink text-xs font-semibold px-4 py-1.5 rounded-full font-sans">
-                Design leadership
-              </span>
-              <span className="bg-white border border-ink/10 text-ink text-xs font-semibold px-4 py-1.5 rounded-full font-sans">
-                Product strategy
-              </span>
-              <span className="bg-white border border-ink/10 text-ink text-xs font-semibold px-4 py-1.5 rounded-full font-sans">
-                Design systems
-              </span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
       {/* --- CONTACT SECTION --- */}
       <section id="contact" className="bg-paper-deep py-20 md:py-28 border-t border-ink/10 relative overflow-hidden">
         {/* Subtle decorative vector lines in background */}
@@ -832,13 +829,19 @@ export default function App() {
             CONTACT
           </span>
           <h2 className="font-display font-semibold text-display text-ink-deep leading-tight mb-5">
-            Let's build something meaningful.
+            Have a complex product challenge? Let's bring clarity to it.
           </h2>
           <p className="text-body-lg text-gray leading-relaxed mb-10 max-w-xl mx-auto">
-            Working with mission-driven companies and scaling consumer teams.
+            Open to senior / staff / principal / director design roles as well as select consulting and advisory engagements. Happy to hear about what you're building.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
+            <button
+              onClick={() => { window.location.hash = "#/consulting"; }}
+              className="btn-secondary flex items-center gap-2 cursor-pointer"
+            >
+              <span>Explore design consulting</span>
+            </button>
             {/* Email link to niral.s5@gmail.com */}
             <a 
               href="mailto:niral.s5@gmail.com" 
@@ -846,16 +849,6 @@ export default function App() {
             >
               <Mail className="w-4 h-4" />
               <span>Email me</span>
-            </a>
-            {/* LinkedIn link, opens in new tab */}
-            <a 
-              href="https://www.linkedin.com/in/niral-shah-designer/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="btn-secondary flex items-center gap-2 cursor-pointer"
-            >
-              <LinkedInIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
             </a>
           </div>
         </div>
@@ -910,5 +903,6 @@ export default function App() {
       </footer>
 
     </div>
+    </MotionConfig>
   );
 }

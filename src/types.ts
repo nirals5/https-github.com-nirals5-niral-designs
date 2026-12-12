@@ -18,7 +18,6 @@ export interface JourneyStep {
   label: string;
   title: string;
   description: string;
-  accomplishment: string;
 }
 
 export interface PillarItem {

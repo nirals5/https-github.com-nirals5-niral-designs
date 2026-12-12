@@ -23,33 +23,29 @@ export default function PillarDeck() {
     {
       id: "care",
       number: "01",
-      title: "Build with care",
-      content: "Craft is care made visible: the details people never notice are the reason everything feels effortless.",
-      highlight: "TiVo Live Guide redesign → 20% lift in viewership",
+      title: "Connect craft to business metrics",
+      content: "High craft isn't decoration; it's a growth lever. I focus teams on high-leverage user friction where simplifying the experience directly moves retention and adoption.",
       imageSrc: pillar01
     },
     {
       id: "systems",
       number: "02",
-      title: "Think in systems",
-      content: "From design systems to AI workflows, I build the invisible foundations that let products and teams move fast with confidence.",
-      highlight: "Cross platform system → ~30% faster design dev cycles",
+      title: "Scale through systems",
+      content: "I replace one-off design firefighting with shared tokens, clear governance, and architectural foundations so product squads ship faster without accumulating UX debt.",
       imageSrc: pillar02
     },
     {
       id: "learn",
       number: "03",
       title: "Learn continuously",
-      content: "Stanford LEAD, AI-native workflows, and a habit of staying curious — then sharing what I learn with the design community.",
-      chips: ["Stanford LEAD", "AI UX Design", "Design Thinking with AI"],
+      content: "From prototyping with AI to designing adaptive product interfaces, I help design orgs adopt modern tooling responsibly while keeping human trust at the center.",
       imageSrc: pillar03
     },
     {
       id: "grow",
       number: "04",
-      title: "Help others grow",
-      content: "Impact isn't only what I ship — it's the designers I mentor and the environments where curiosity spreads.",
-      highlight: "Groomed design teams · Helped mission-driven communities",
+      title: "Grow leaders, not just deliverables",
+      content: "I build high-trust design cultures through active mentorship and transparent critique, raising the strategic voice of designers at the product table.",
       imageSrc: pillar04
     }
   ];
@@ -114,7 +110,7 @@ export default function PillarDeck() {
                 {/* Header of card: Number + Kicker */}
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-mono text-xs text-ink/60 tracking-widest">{pillar.number}</span>
-                  <span className="font-mono text-[10px] uppercase text-ink/40 tracking-[0.18em]">how i work</span>
+                  <span className="font-mono text-[10px] uppercase text-ink/40 tracking-[0.18em]">how i lead</span>
                 </div>
 
                 {/* Card Artwork container */}
@@ -146,26 +142,6 @@ export default function PillarDeck() {
                 </p>
               </div>
 
-              {/* Card Footer: Highlight metric / tags */}
-              <div className="mt-auto pt-4 border-t border-ink/10">
-                {pillar.highlight && (
-                  <div className="text-[12px] italic text-ink font-sans font-medium leading-normal">
-                    {pillar.highlight}
-                  </div>
-                )}
-                {pillar.chips && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {pillar.chips.map((chip) => (
-                      <span 
-                        key={chip} 
-                        className={`border border-ink/10 text-ink/80 text-[11px] font-medium px-2.5 py-0.5 rounded-full font-sans transition-colors duration-200 ${isHovered ? 'bg-lilac/20' : 'bg-paper group-hover:bg-lilac/20'}`}
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
             </motion.div>
           );
         })}
