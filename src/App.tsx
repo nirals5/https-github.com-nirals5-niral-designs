@@ -2,10 +2,8 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { 
   ArrowUpRight, 
-  Mail, 
   Instagram, 
   Award,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -167,17 +165,17 @@ export default function App() {
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
-              onClick={() => smoothScrollTo("approach")}
-              className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
-            >
-              <span>Approach</span>
-              <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </button>
-            <button 
               onClick={() => smoothScrollTo("about")}
               className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
             >
               <span>About</span>
+              <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </button>
+            <button 
+              onClick={() => smoothScrollTo("approach")}
+              className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
+            >
+              <span>Approach</span>
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
@@ -188,10 +186,10 @@ export default function App() {
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button 
-              onClick={() => { window.location.hash = "#/resume"; }}
+              onClick={() => smoothScrollTo("contact")}
               className="relative py-1.5 font-sans text-[13px] font-semibold uppercase text-ink hover:text-ink-deep tracking-widest transition-colors cursor-pointer group"
             >
-              <span>Resume</span>
+              <span>Contact</span>
               <span className="absolute bottom-0 left-0 w-full h-[3px] bg-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </div>
@@ -221,16 +219,16 @@ export default function App() {
               Work
             </button>
             <button 
-              onClick={() => smoothScrollTo("approach")}
-              className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
-            >
-              Approach
-            </button>
-            <button 
               onClick={() => smoothScrollTo("about")}
               className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
             >
               About
+            </button>
+            <button 
+              onClick={() => smoothScrollTo("approach")}
+              className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
+            >
+              Approach
             </button>
             <button 
               onClick={() => {
@@ -242,13 +240,10 @@ export default function App() {
               Consulting
             </button>
             <button 
-              onClick={() => {
-                setMobileMenuOpen(false);
-                window.location.hash = "#/resume";
-              }}
+              onClick={() => smoothScrollTo("contact")}
               className="font-mono text-left text-sm uppercase text-ink/85 hover:text-ink-deep tracking-widest py-1"
             >
-              Resume
+              Contact
             </button>
           </motion.div>
         )}
@@ -286,10 +281,9 @@ export default function App() {
               </button>
               <button 
                 onClick={() => { window.location.hash = "#/consulting"; }}
-                className="btn-secondary cursor-pointer inline-flex items-center gap-2"
+                className="btn-secondary cursor-pointer"
               >
-                <span>Explore design consulting</span>
-                <ChevronRight className="w-4 h-4" />
+                Explore consulting
               </button>
             </div>
 
@@ -324,11 +318,6 @@ export default function App() {
 
         </div>
 
-        {/* Scroll down mouse indicator */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1.5 opacity-65 animate-bounce">
-          <span className="font-mono text-[10px] tracking-widest text-ink/70 uppercase">View selected work</span>
-          <ChevronDown className="w-4 h-4 text-ink" />
-        </div>
       </header>
 
 
@@ -353,14 +342,14 @@ export default function App() {
           <div className="flex flex-col gap-24 md:gap-36">
             
             {/* Case Study 01 */}
-            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center">
+            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center lg:items-stretch">
               {/* Image side - taking 5 cols */}
-              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2">
-                <div className="overflow-hidden rounded-xl aspect-[4/3] bg-charcoal/50 relative">
+              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2 lg:flex">
+                <div className="overflow-hidden rounded-xl aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-full bg-charcoal/50 relative">
                   <img 
                     src={liveGuideCover} 
                     alt="TiVo Live TV Guide Mobile Interface Mockup" 
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-cover lg:absolute lg:inset-0 group-hover:scale-102 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   {/* Subtle paper color overlay */}
@@ -412,14 +401,14 @@ export default function App() {
             <div className="h-px w-full bg-lilac/15" />
 
             {/* Case Study 02 */}
-            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center">
+            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center lg:items-stretch">
               {/* Image side - taking 5 cols */}
-              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2 lg:order-2">
-                <div className="overflow-hidden rounded-xl aspect-[4/3] bg-charcoal/50 relative">
+              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2 lg:flex lg:order-2">
+                <div className="overflow-hidden rounded-xl aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-full bg-charcoal/50 relative">
                   <img 
                     src={pranavedaCover} 
                     alt="AI Yoga Wellness Companion App Interface Mockup" 
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-cover lg:absolute lg:inset-0 group-hover:scale-102 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-charcoal/10 mix-blend-multiply pointer-events-none" />
@@ -469,14 +458,14 @@ export default function App() {
             <div className="h-px w-full bg-lilac/15" />
 
             {/* Case Study 03 */}
-            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center">
+            <FadeInSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center lg:items-stretch">
               {/* Image side - taking 5 cols */}
-              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2">
-                <div className="overflow-hidden rounded-xl aspect-[4/3] bg-charcoal/50 relative">
+              <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/10 shadow-sm group bg-white/5 p-2 lg:flex">
+                <div className="overflow-hidden rounded-xl aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-full bg-charcoal/50 relative">
                   <img 
                     src={tivoOneAdCover} 
                     alt="Multi-device Design System (TV, Mobile, Web) Mockup" 
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-cover lg:absolute lg:inset-0 group-hover:scale-102 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-charcoal/10 mix-blend-multiply pointer-events-none" />
@@ -522,91 +511,6 @@ export default function App() {
               </div>
             </FadeInSection>
 
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* --- PILLARS ("How I Work") SECTION --- */}
-      <section id="approach" className="bg-paper-deep py-20 md:py-28 border-y hairline">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          
-          {/* Section Heading */}
-          <div className="max-w-3xl mb-14 md:mb-18">
-            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-              APPROACH
-            </span>
-            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-5">
-              The principles behind the craft.
-            </h2>
-            <p className="text-body text-gray leading-relaxed">
-              How I align teams, reduce delivery risk, and raise the quality bar.
-            </p>
-          </div>
-
-          {/* Intersecting Stacked Deck Component */}
-          <PillarDeck />
-
-        </div>
-      </section>
-
-
-      {/* --- JOURNEY SECTION --- */}
-      <section className="bg-paper-deep py-20 md:py-28 border-y hairline">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-              CAREER PROGRESSION
-            </span>
-            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight">
-              From crafting interfaces to leading product strategy.
-            </h2>
-          </div>
-
-          {/* Stepper Node Container */}
-          <Journey />
-
-        </div>
-      </section>
-
-
-      {/* --- CRAFT INTERLUDE SECTION --- */}
-      <section id="craft" className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          
-          {/* Mural Full-width Image Card */}
-          <div className="rounded-2xl overflow-hidden border border-ink/15 shadow-md p-3 bg-white/70 backdrop-blur-sm mb-12">
-            <div className="rounded-xl overflow-hidden bg-paper-deep relative w-full h-[250px] sm:h-[400px] md:h-[480px] lg:h-[540px]">
-              <img 
-                src={muralImage} 
-                alt="Floor-to-ceiling Kalamkari-inspired Kalpavruksha hand-drawn mural by Niral" 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-ink/4 mix-blend-multiply pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Mural Description Columns */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Header Column */}
-            <div className="lg:col-span-5">
-              <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
-                PROOF OF CRAFT
-              </span>
-              <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight">
-                I design for delight.
-              </h2>
-            </div>
-
-            {/* Story & Quote Column */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <p className="text-body text-gray leading-relaxed">
-                A floor-to-ceiling, Kalamkari-inspired Kalpavruksha mural, I designed for a curved wall interrupted by a staircase, composed so the fragmented surface reads as one continuous piece. It mirrors how I unify fragmented product surfaces with a coherent system.
-              </p>
-            </div>
           </div>
 
         </div>
@@ -665,15 +569,38 @@ export default function App() {
                 </p>
               </div>
             </div>
+
+            {/* Resume and social links */}
+            <div className="flex flex-wrap gap-4 mt-8">
+              <button
+                onClick={() => { window.location.hash = "#/resume"; }}
+                className="btn-primary cursor-pointer"
+              >
+                View résumé
+              </button>
+              <a
+                href="https://www.linkedin.com/in/niral-shah-designer/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary cursor-pointer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://substack.com/@nirals5"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary cursor-pointer"
+              >
+                Substack
+              </a>
+            </div>
           </div>
 
         </div>
-      </section>
 
-
-      {/* --- TESTIMONIALS SECTION --- */}
-      <section className="bg-white py-20 md:py-28 border-y hairline animate-fade-in" id="testimonials">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+        {/* Testimonials, part of About */}
+        <div id="testimonials" className="max-w-4xl mx-auto px-6 md:px-12 mt-20 md:mt-28 pt-20 md:pt-28 border-t hairline">
           
           <div className="mb-12 md:mb-16">
             <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
@@ -813,6 +740,88 @@ export default function App() {
       </section>
 
 
+
+      {/* --- PILLARS ("How I Work") SECTION --- */}
+      <section id="approach" className="bg-paper-deep py-20 md:py-28 border-y hairline">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          
+          {/* Section Heading */}
+          <div className="max-w-3xl mb-14 md:mb-18">
+            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
+              APPROACH
+            </span>
+            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight mb-5">
+              The principles behind the craft.
+            </h2>
+            <p className="text-body text-gray leading-relaxed">
+              How I align teams, reduce delivery risk, and raise the quality bar.
+            </p>
+          </div>
+
+          {/* Intersecting Stacked Deck Component */}
+          <PillarDeck />
+
+        </div>
+      </section>
+
+
+      {/* --- CAREER PROGRESSION + PROOF OF CRAFT --- */}
+      <section id="career" className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
+              CAREER PROGRESSION
+            </span>
+            <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight">
+              From crafting interfaces to leading product strategy.
+            </h2>
+          </div>
+
+          {/* Stepper Node Container */}
+          <Journey />
+
+          {/* Proof of craft, part of the career story */}
+          <div className="mt-20 md:mt-28 pt-20 md:pt-28 border-t hairline" id="craft">
+          {/* Mural Full-width Image Card */}
+          <div className="rounded-2xl overflow-hidden border border-ink/15 shadow-md p-3 bg-white/70 backdrop-blur-sm mb-12">
+            <div className="rounded-xl overflow-hidden bg-paper-deep relative w-full h-[250px] sm:h-[400px] md:h-[480px] lg:h-[540px]">
+              <img 
+                src={muralImage} 
+                alt="Floor-to-ceiling Kalamkari-inspired Kalpavruksha hand-drawn mural by Niral" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-ink/4 mix-blend-multiply pointer-events-none" />
+            </div>
+          </div>
+
+          {/* Mural Description Columns */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Header Column */}
+            <div className="lg:col-span-5">
+              <span className="font-mono text-kicker uppercase text-ink tracking-[0.18em] mb-3 block">
+                PROOF OF CRAFT
+              </span>
+              <h2 className="font-display font-semibold text-h2 text-ink-deep leading-tight">
+                I design for delight.
+              </h2>
+            </div>
+
+            {/* Story & Quote Column */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <p className="text-body text-gray leading-relaxed">
+                A floor-to-ceiling, Kalamkari-inspired Kalpavruksha mural, I designed for a curved wall interrupted by a staircase, composed so the fragmented surface reads as one continuous piece. It mirrors how I unify fragmented product surfaces with a coherent system.
+              </p>
+            </div>
+          </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
       {/* --- CONTACT SECTION --- */}
       <section id="contact" className="bg-paper-deep py-20 md:py-28 border-t border-ink/10 relative overflow-hidden">
         {/* Subtle decorative vector lines in background */}
@@ -840,14 +849,13 @@ export default function App() {
               onClick={() => { window.location.hash = "#/consulting"; }}
               className="btn-secondary flex items-center gap-2 cursor-pointer"
             >
-              <span>Explore design consulting</span>
+              <span>Explore consulting</span>
             </button>
             {/* Email link to niral.s5@gmail.com */}
             <a 
               href="mailto:niral.s5@gmail.com" 
               className="btn-primary flex items-center gap-2 cursor-pointer"
             >
-              <Mail className="w-4 h-4" />
               <span>Email me</span>
             </a>
           </div>

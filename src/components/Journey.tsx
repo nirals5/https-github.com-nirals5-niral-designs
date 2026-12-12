@@ -9,19 +9,19 @@ export default function Journey() {
   const steps: JourneyStep[] = [
     {
       id: "craft",
-      label: "Craft & Consumer Experiences",
-      title: "Craft & Consumer Experiences",
+      label: "Visual Design",
+      title: "Visual & Interaction Design",
       description: "Shipped high-traffic consumer interfaces across web, mobile, and 10-ft TV—mastering interaction rigor, accessibility, and user empathy at scale."
     },
     {
       id: "systems",
-      label: "Platform Systems & Organizational Leverage",
+      label: "Platform Systems",
       title: "Platform Systems & Organizational Leverage",
       description: "Zoomed out from single features to multi-brand design systems, aligning engineering and design leadership to accelerate delivery across surfaces."
     },
     {
       id: "leadership",
-      label: "Strategic Leadership & AI Founding",
+      label: "Leadership and AI Founding",
       title: "Strategic Leadership & AI Founding",
       description: "Leading cross-functional product strategy, mentoring senior designers, pairing business acumen (Stanford LEAD) with zero-to-one AI product creation."
     }
@@ -42,7 +42,7 @@ export default function Journey() {
                 {/* Step Pill */}
                 <button
                   onClick={() => setActiveStep(step.id)}
-                  className={`relative min-h-11 px-5 py-2.5 rounded-full font-sans text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ink/40 ${
+                  className={`relative min-h-11 px-5 py-2.5 rounded-full whitespace-nowrap font-sans text-body font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ink/40 ${
                     isActive
                       ? "text-white shadow-sm"
                       : "bg-paper-deep/60 hover:bg-paper-deep text-ink hover:text-ink-deep"
