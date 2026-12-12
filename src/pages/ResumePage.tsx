@@ -103,7 +103,7 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
           <h2 className="resume-heading !mb-0">Experience</h2>
 
           <div>
-            <h3><span className="text-ink">PranaVeda</span> <span className="text-ink-deep">– Founder, Builder, Product Designer – March 2025 – Present · Pleasanton, CA</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">PranaVeda</span> – <span className="font-semibold">Founder, Builder, Product Designer</span> – March 2025 – Present · Pleasanton, CA</h3>
             <p className="italic">Designing a voice-forward, AI-powered wellness companion, from concept to working prototype, that personalizes yoga, breathwork, and Ayurvedic practices for each person and moment.</p>
             <ul className="resume-list">
               <li><strong>Created a working voice-first prototype</strong> with proactive nudges on phone and watch, using AI-native tools (Lovable for early prototyping, Cursor, Claude Code, Google AI Studio, Figma MCP, Vercel) alongside the Web Speech API and ElevenLabs to test ideas before committing engineering cost; UI fixes in the codebase.</li>
@@ -114,12 +114,12 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
           </div>
 
           <div>
-            <h3><span className="text-ink">Personal AI Agent Systems</span> <span className="text-ink-deep">– Designer &amp; Builder – Jun 2026 – Present · Pleasanton, CA</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">Personal AI Agent Systems</span> – <span className="font-semibold">Designer &amp; Builder</span> – Jun 2026 – Present · Pleasanton, CA</h3>
             <p className="italic">Scheduled AI agents, built with Claude, that turn my daily journal into weekly insights, a six-month Wheel of Life report, and drafts for LinkedIn, Substack, and YouTube; refined through constant review of outputs.</p>
           </div>
 
           <div>
-            <h3><span className="text-ink">Xperi (formerly TiVo)</span> <span className="text-ink-deep">– Senior Product Designer – Jul 2019 – Jul 2024 · San Jose, CA</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">Xperi (formerly TiVo)</span> – <span className="font-semibold">Senior Product Designer</span> – Jul 2019 – Jul 2024 · San Jose, CA</h3>
             <p className="italic">Led interaction design across the TiVo product line for millions of customers on mobile, TV OS, automotive displays, and web, focused on AI personalization, content discovery, and design systems.</p>
             <ul className="resume-list">
               <li><strong>Shipped 0→1 AI-driven personalization and onboarding</strong> on TV and mobile with product, engineering, research, and metadata teams; when research showed people often didn't know the shows offered, proposed flipping cards to show a description, and 90% of new users completed onboarding, many twice; people said they stopped guessing what to watch.</li>
@@ -134,7 +134,7 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
           </div>
 
           <div>
-            <h3><span className="text-ink">TiVo</span> <span className="text-ink-deep">– Product Designer – Jan 2013 – Jul 2019 · San Jose, CA</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">TiVo</span> – <span className="font-semibold">Product Designer</span> – Jan 2013 – Jul 2019 · San Jose, CA</h3>
             <p className="italic">Automated white-label customization for partner platforms, where one swap populated each partner's assets at the right size, naming, and format, cutting days of work to hours and reducing defect escapes.</p>
             <ul className="resume-list">
               <li><strong>Owned the Android user experience for TiVo's mobile applications,</strong> the least-invested platform; learned Material Design and helped build TiVo's first native Android app, the start of later design systems work.</li>
@@ -143,21 +143,21 @@ export default function ResumePage({ onNavigateHome }: ResumePageProps) {
           </div>
 
           <div>
-            <h3><span className="text-ink">Niral Designs</span> <span className="text-ink-deep">– Independent Design Consultant – Jun 2004 – Dec 2012 · California, US</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">Niral Designs</span> – <span className="font-semibold">Independent Design Consultant</span> – Jun 2004 – Dec 2012 · California, US</h3>
             <ul className="resume-list">
               <li>Visual design, interaction design, and branding across finance, education, e-commerce, and wellness.</li>
             </ul>
           </div>
 
           <div>
-            <h3><span className="text-ink">Puretech Internet Pvt. Ltd.</span> <span className="text-ink-deep">– Senior UI Designer – Apr 2000 – May 2002 · Mumbai, India</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">Puretech Internet Pvt. Ltd.</span> – <span className="font-semibold">Senior UI Designer</span> – Apr 2000 – May 2002 · Mumbai, India</h3>
             <ul className="resume-list">
               <li><strong>Award-winning</strong> visual designs for global clients including Yahoo!, McDonald's, and Kotak Securities.</li>
             </ul>
           </div>
 
           <div>
-            <h3><span className="text-ink">Tata Interactive Systems</span> <span className="text-ink-deep">– Graphic Designer – Jan 1999 – Mar 2000 · Mumbai, India</span></h3>
+            <h3 className="text-charcoal"><span className="font-semibold text-ink">Tata Interactive Systems</span> – <span className="font-semibold">Graphic Designer</span> – Jan 1999 – Mar 2000 · Mumbai, India</h3>
             <ul className="resume-list">
               <li>Interactive learning programs for global clients, including UCSC, Cadence, and British Gas.</li>
             </ul>
